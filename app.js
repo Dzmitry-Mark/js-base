@@ -1,6 +1,16 @@
-const payRateUSD = 80;
-const projectHours = 40;
-const availableHours = (11 - 2) * 5;
+const projectName = 'Alert Kart';
+const price = 22233;
+const author = 'Alex';
 
-console.log('Will I be able to work? ' + (availableHours > projectHours));
-console.log('Cost of work: ' + projectHours * payRateUSD + '$');
+const template = 'Project name: ' + projectName + ', price: ' + price + ', author: ' + author;
+console.log(template);
+
+const template2 = `Project name: ${projectName}, price: ${price}, author: ${author}`;
+console.log(template2);
+
+const template3 = 'Project\nPrice: ' + price;
+console.log(template3);
+
+const template4 = `Project
+Price: ${price}`;
+console.log(template4);
