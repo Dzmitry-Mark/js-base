@@ -1,21 +1,24 @@
-const isSuited = 100 - 10 > 90 - 5;
-console.log(isSuited);
+let a = 10;
+let b = 12.23;
+console.log(typeof a);
+console.log(typeof b);
 
-//                Priority
-//         |         |         |
-//         v         v         v
-// 100 - (12) 10 > (10) 90 - (12) 5
-//     90 > 85
-//      True
+str = 'String';
+console.log(typeof str);
+str = 'String';
+console.log(typeof str);
+str = `String`;
+console.log(typeof str);
 
-const a = 6 + 10 / 2; // 6 + (12) 10 / (13) 2 => 11
-console.log(a);
+str = 'Admin';
+let isAdmin = str === 'Admin';
+console.log(isAdmin);
+console.log(typeof isAdmin);
 
-const b = (6 + 10) / 2; // (6 + (12) 10) (19) / (13) 2 => 8
-console.log(b);
+let c; // undefined
+console.log(typeof c);
+c = 5;
+console.log(typeof c);
 
-let c;
-let d;
-c = d = 100 + 50; // (c = (d = (150)))
-console.log(c);
-console.log(d);
+let d = null;
+console.log(d === null);
