@@ -1,8 +1,23 @@
-let variable = 45;
-console.log('Variable: ' + variable);
-variable = 234;
-console.log('Variable: ' + variable);
+// Basic Arithmetic Operations
 
-const number = 234;
-console.log('Number: ' + number);
-// number = 32; // Error: invalid assignment
+const width = 10;
+const height = 8;
+const space = width + height;
+
+console.log('Space: ' + space);
+
+const newWidth = width + 5;
+const newHeight = height - 2;
+const division = newWidth / width;
+const newSpace = newWidth * newHeight;
+const volume = 2 ** 3;
+
+console.log('Division: ' + division);
+console.log('New space: ' + newSpace);
+console.log('Volume: ' + volume);
+
+// Strings
+
+const city = 'City';
+const street = 'Street';
+console.log(city + ', ' + street + ' ' + 10);
