@@ -1,23 +1,32 @@
-// Basic Arithmetic Operations
+// Assignment operators
 
-const width = 10;
-const height = 8;
-const space = width + height;
+let age = 18;
+console.log(age);
 
-console.log('Space: ' + space);
+age += 4; // age = age + 2;
+console.log(age);
 
-const newWidth = width + 5;
-const newHeight = height - 2;
-const division = newWidth / width;
-const newSpace = newWidth * newHeight;
-const volume = 2 ** 3;
+age -= 1; // age = age - 1;
+console.log(age);
 
-console.log('Division: ' + division);
-console.log('New space: ' + newSpace);
-console.log('Volume: ' + volume);
+age *= 2; // age = age * 2;
+console.log(age);
 
-// Strings
+age /= 2; // age = age / 2;
+console.log(age);
 
-const city = 'City';
-const street = 'Street';
-console.log(city + ', ' + street + ' ' + 10);
+age++; // age = age + 1;
+console.log(age);
+
+age--; // age = age - 1;
+console.log(age);
+
+// Comparison operators
+
+let userAge = 30;
+console.log(userAge > age);
+console.log(userAge >= age);
+console.log(userAge < age);
+console.log(userAge <= age);
+console.log(userAge === age);
+console.log(userAge !== age);
