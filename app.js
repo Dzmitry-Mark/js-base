@@ -1,24 +1,6 @@
-let a = 10;
-let b = 12.23;
-console.log(typeof a);
-console.log(typeof b);
+const payRateUSD = 80;
+const projectHours = 40;
+const availableHours = (11 - 2) * 5;
 
-str = 'String';
-console.log(typeof str);
-str = 'String';
-console.log(typeof str);
-str = `String`;
-console.log(typeof str);
-
-str = 'Admin';
-let isAdmin = str === 'Admin';
-console.log(isAdmin);
-console.log(typeof isAdmin);
-
-let c; // undefined
-console.log(typeof c);
-c = 5;
-console.log(typeof c);
-
-let d = null;
-console.log(d === null);
+console.log('Will I be able to work? ' + (availableHours > projectHours));
+console.log('Cost of work: ' + projectHours * payRateUSD + '$');
