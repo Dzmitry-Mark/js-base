@@ -1,32 +1,21 @@
-// Assignment operators
+const isSuited = 100 - 10 > 90 - 5;
+console.log(isSuited);
 
-let age = 18;
-console.log(age);
+//                Priority
+//         |         |         |
+//         v         v         v
+// 100 - (12) 10 > (10) 90 - (12) 5
+//     90 > 85
+//      True
 
-age += 4; // age = age + 2;
-console.log(age);
+const a = 6 + 10 / 2; // 6 + (12) 10 / (13) 2 => 11
+console.log(a);
 
-age -= 1; // age = age - 1;
-console.log(age);
+const b = (6 + 10) / 2; // (6 + (12) 10) (19) / (13) 2 => 8
+console.log(b);
 
-age *= 2; // age = age * 2;
-console.log(age);
-
-age /= 2; // age = age / 2;
-console.log(age);
-
-age++; // age = age + 1;
-console.log(age);
-
-age--; // age = age - 1;
-console.log(age);
-
-// Comparison operators
-
-let userAge = 30;
-console.log(userAge > age);
-console.log(userAge >= age);
-console.log(userAge < age);
-console.log(userAge <= age);
-console.log(userAge === age);
-console.log(userAge !== age);
+let c;
+let d;
+c = d = 100 + 50; // (c = (d = (150)))
+console.log(c);
+console.log(d);
