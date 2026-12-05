@@ -1,7 +1,19 @@
-const addressLat = 13;
-const addressLong = 8;
-const positionLat = 1;
-const positionLong = 2;
+const userLanguage = prompt('Enter your language(en, de, ru):');
 
-const calculateDistance = Math.sqrt((addressLat - positionLat) ** 2 + (addressLong - positionLong) ** 2);
-console.log(`Distance: ${calculateDistance}`);
+let welcomeMessage = '';
+
+switch (userLanguage) {
+    case 'en':
+        welcomeMessage = 'Hello!';
+        break;
+    case 'de':
+        welcomeMessage = 'Gutten tag!';
+        break;
+    case 'ru':
+        welcomeMessage = 'Привет!';
+        break;
+    default:
+        welcomeMessage = 'Not supported language!';
+}
+
+console.log(welcomeMessage);
