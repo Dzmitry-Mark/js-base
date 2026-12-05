@@ -1,12 +1,18 @@
-const depositUSD = 12000;
-const rate = 0.07;
-const durationInMonths = 24;
-const houseCostUSD = 13500;
+const secretNumber = '7';
 
-const balanceUSD = depositUSD * (1 + rate / 12) ** durationInMonths;
+if (secretNumber === 7) { // '7' === 7 -> false, 7 === 7 -> true
+    console.log(':)');
+}
 
-if (balanceUSD >= houseCostUSD) {
-    console.log(`Can buy, remainder: ${(balanceUSD - houseCostUSD).toFixed(2)}$`);
-} else {
-    console.log(`Can't buy :(`);
+if (secretNumber == 7) { // '7' == 7 -> true, 7 == 7 -> true
+    console.log('%-%');
+}
+
+if (Number(secretNumber) === 7) {
+    console.log('Correct number');
+}
+
+const number = Number(prompt('Enter a number'));
+if (number === 5) {
+    console.log('Number: 5');
 }
