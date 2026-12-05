@@ -1,7 +1,11 @@
-const balanceUSD = 23000;
-const bmwPriceUSD = 50000;
-const fordPriceUSD = 20000;
+const input = prompt('What is 7 + or - 15?')
 
-const message = balanceUSD >= bmwPriceUSD ? 'BMW' : balanceUSD >= fordPriceUSD ? 'Ford' : 'Bicycle';
-
-console.log(`Can buy: ${message}`);
+switch (true) {
+    case Number(input) === 22:
+    case Number(input) === -8:
+    case input === 'I am not a robot':
+        console.log('Success');
+        break;
+    default:
+        console.log('You are a robot!');
+}
