@@ -13,7 +13,7 @@ switch (userLanguage) {
         welcomeMessage = 'Привет!';
         break;
     default:
-        console.log('Not supported language!');
+        welcomeMessage = 'Not supported language!';
 }
 
 console.log(welcomeMessage);
