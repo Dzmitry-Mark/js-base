@@ -1,11 +1,12 @@
-const money = 100;
+const depositUSD = 12000;
+const rate = 0.07;
+const durationInMonths = 24;
+const houseCostUSD = 13500;
 
-if (money > 35) {
-    console.log('Pizza');
-} else if (money > 10) {
-    console.log('Burger');
+const balanceUSD = depositUSD * (1 + rate / 12) ** durationInMonths;
+
+if (balanceUSD >= houseCostUSD) {
+    console.log(`Can buy, remainder: ${(balanceUSD - houseCostUSD).toFixed(2)}$`);
 } else {
-    console.log('Not enough');
+    console.log(`Can't buy :(`);
 }
-
-console.log('End');
