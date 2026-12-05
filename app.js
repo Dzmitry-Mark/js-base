@@ -1,16 +1,17 @@
+console.log('BMW' || 'Ford');
+console.log(false || 'Ford');
+console.log('BMW' || false);
+console.log(false || false);
+
+console.log('BMW' && 'Ford');
+console.log(false && 'Ford');
+console.log('BMW' && false);
+console.log(false && false);
+
+let a;
+const username = a || 'Car';
+console.log(username);
+
 const isAdmin = true;
-const canWrite = true;
-
-console.log(`Can write system file: ${isAdmin && canWrite}`);
-console.log(`Can write file: ${isAdmin || canWrite}`);
-console.log(`!Admin: ${!isAdmin}`);
-
-const isEdited = true;
-const isSuperAdmin = true;
-
-console.log(`File: ${isAdmin && canWrite && (isEdited || isSuperAdmin)}`);
-
-const number = 22;
-if (number === 22 || number === -8) {
-    console.log('Success');
-}
+const filename = isAdmin && 'car.txt';
+console.log(filename);
