@@ -1,11 +1,19 @@
-const input = prompt('What is 7 + or - 15?')
+const userLanguage = prompt('Enter your language(en, de, ru):');
 
-switch (true) {
-    case Number(input) === 22:
-    case Number(input) === -8:
-    case input === 'I am not a robot':
-        console.log('Success');
+let welcomeMessage = '';
+
+switch (userLanguage) {
+    case 'en':
+        welcomeMessage = 'Hello!';
+        break;
+    case 'de':
+        welcomeMessage = 'Gutten tag!';
+        break;
+    case 'ru':
+        welcomeMessage = 'Привет!';
         break;
     default:
-        console.log('You are a robot!');
+        console.log('Not supported language!');
 }
+
+console.log(welcomeMessage);
