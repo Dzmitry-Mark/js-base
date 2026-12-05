@@ -1,8 +1,6 @@
-const balance = 1400;
-const bonusBalance = 120;
-const isBanned = false;
-const isExist = false;
-const isSelling = true;
+const hasLicence = true;
+const age = 19;
+const isDrunk = false;
 
-const canBuy = (balance >= 1000 || bonusBalance >= 100) && !isBanned && !isExist && isSelling;
-console.log(`Can buy: ${canBuy ? 'Yes' : 'No'}`);
+const canDriveStr = age >= 18 && hasLicence && !isDrunk ? 'может' : 'не может';
+console.log(canDriveStr);
