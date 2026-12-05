@@ -1,19 +1,6 @@
-const userLanguage = prompt('Enter your language(en, de, ru):');
+const hasLicence = true;
+const age = 19;
+const isDrunk = false;
 
-let welcomeMessage = '';
-
-switch (userLanguage) {
-    case 'en':
-        welcomeMessage = 'Hello!';
-        break;
-    case 'de':
-        welcomeMessage = 'Gutten tag!';
-        break;
-    case 'ru':
-        welcomeMessage = 'Привет!';
-        break;
-    default:
-        welcomeMessage = 'Not supported language!';
-}
-
-console.log(welcomeMessage);
+const canDriveStr = age >= 18 && hasLicence && !isDrunk ? 'может' : 'не может';
+console.log(canDriveStr);
