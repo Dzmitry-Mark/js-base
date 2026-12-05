@@ -1,19 +1,16 @@
-const userLanguage = prompt('Enter your language(en, de, ru):');
+const isAdmin = true;
+const canWrite = true;
 
-let welcomeMessage = '';
+console.log(`Can write system file: ${isAdmin && canWrite}`);
+console.log(`Can write file: ${isAdmin || canWrite}`);
+console.log(`!Admin: ${!isAdmin}`);
 
-switch (userLanguage) {
-    case 'en':
-        welcomeMessage = 'Hello!';
-        break;
-    case 'de':
-        welcomeMessage = 'Gutten tag!';
-        break;
-    case 'ru':
-        welcomeMessage = 'Привет!';
-        break;
-    default:
-        welcomeMessage = 'Not supported language!';
+const isEdited = true;
+const isSuperAdmin = true;
+
+console.log(`File: ${isAdmin && canWrite && (isEdited || isSuperAdmin)}`);
+
+const number = 22;
+if (number === 22 || number === -8) {
+    console.log('Success');
 }
-
-console.log(welcomeMessage);
