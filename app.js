@@ -1,26 +1,11 @@
-function crypto(password) {
-    const data = password.split('');
-    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
-    const temp = data[0];
-    data[0] = data[data.length - 1];
-    data[data.length - 1] = temp;
-
-    return firstPasswordPart.concat(data).join('');
+for (let i = 1; i < 10; i++) {
+    console.log(`${i}$`);
 }
 
-function check(encryptedPassword, password) {
-    const data = encryptedPassword.split('');
-    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
-    const temp = data[0];
-    data[0] = data[data.length - 1];
-    data[data.length - 1] = temp;
-
-    if (firstPasswordPart.concat(data).join('') === password) {
-        return true;
-    }
-
-    return false;
+for (let i = 1; i < 10; i += 2) {
+    console.log(`${i}$`);
 }
 
-console.log(crypto('password'));
-console.log(check(crypto('password'), 'password'));
+for (let i = 10; i > 0; i--) {
+    console.log(`${i}$`);
+}
