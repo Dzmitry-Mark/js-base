@@ -1,17 +1,50 @@
-const arr = [1, 3, 4, 5, 6, 8];
+const initialBalance = 100;
+const operations = [1000, -700, 300, -500, 10000];
 
-for (let i = 0; i < arr.length; i++) {
-    console.log(arr[i]);
+function getBalance(initialBalance, arrayOfOperations) {
+    let balance = initialBalance;
+    for (const operation of arrayOfOperations) {
+        balance += operation;
+    }
+
+    return balance;
 }
 
-console.log('------------------');
+function checkOperations(initialBalance, arrayOfOperations) {
+    let balance = initialBalance;
+    let isOk = true;
 
-for (const element of arr) {
-    console.log(element);
+    for (const operation of arrayOfOperations) {
+        balance += operation;
+        if (balance < 0) {
+            isOk = false;
+            break;
+        }
+    }
+
+    return isOk;
 }
 
-console.log('-------------------');
+function averageOperations(arrayOfOperations) {
+    let positiveSum = 0;
+    let positiveCount = 0;
+    let negativeSum = 0;
+    let negativeCount = 0;
 
-for (const index in arr) {
-    console.log(index);
+    for (const operation of arrayOfOperations) {
+        if (operation > 0) {
+            positiveSum += operation;
+            positiveCount++;
+        }
+
+        if (operation < 0) {
+            negativeSum += operation;
+            negativeCount++;
+        }
+    }
+
+    return [positiveSum / positiveCount, negativeSum / negativeCount];
 }
+
+const balance = getBalance(initialBalance, operations);
+console.log(balance);
