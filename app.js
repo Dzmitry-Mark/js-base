@@ -1,26 +1,21 @@
-const role1 = 'admin';
-const role2 = 'user';
-const role3 = 'superuser';
+const users = ['Ann', 'Mike', 'Kate'];
+console.log(users);
 
-const roles = ['admin', 'user', 'superuser'];
-const userInfo = ['Ann', 25];
+users[1] = 'Peter';
+console.log(users);
 
-console.log(roles);
-console.log(roles[0]);
-console.log(roles.length);
-console.log(roles[roles.length - 1]);
+const newUsersArrLength = users.push('Mike');
+console.log(users);
+console.log(newUsersArrLength);
 
-console.log(roles.at(0));
-console.log(roles.at(-1));
+const newUsersArrLength2 = users.unshift('Alex');
+console.log(users);
+console.log(newUsersArrLength2);
 
-const usersAge = [2040 - 2010, 10 > 0 ? 5 : 0];
-console.log(usersAge);
+const el = users.pop();
+console.log(users);
+console.log(el);
 
-const userNames = new Array('Pet', 'Ann', 'Kol');
-console.log(userNames);
-
-function square(el) {
-    return el * el;
-}
-
-console.log(square([2, 3, 4]));
+const el2 = users.shift();
+console.log(users);
+console.log(el2);
