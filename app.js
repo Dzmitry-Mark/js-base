@@ -1,6 +1,11 @@
-function toPower(num, power = 2) {
-    return num ** power;
+function canAccessWebsite(age) {
+    if (age < 18) {
+        return 'No';
+    }
+    return 'Yes';
 }
 
-console.log(toPower(2));
-console.log(toPower(2, 3));
+console.log(canAccessWebsite(20));
+
+const canAccessWebsite2 = age => age < 18 ? 'No' : 'Yes';
+console.log(canAccessWebsite2(10));
