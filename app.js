@@ -1,3 +1,10 @@
-const data = [1, 2, 3, 4, 5, 6, 7];
-const [one, two, ...others] = data;
-console.log(one, two, others);
+const url = 'https://purpleschool.ru/course/javascript';
+
+function getUrlParts(url) {
+    const [protocol, _, host, ...path] = url.split('/');
+    console.log(`Protocol: ${protocol.split(':')[0]}`);
+    console.log(`Host: ${host}`);
+    console.log(`path: /${path.join('/')}`);
+}
+
+getUrlParts(url);
