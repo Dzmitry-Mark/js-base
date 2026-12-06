@@ -1,8 +1,6 @@
-function toPower(num, power) {
+function toPower(num, power = 2) {
     return num ** power;
 }
 
+console.log(toPower(2));
 console.log(toPower(2, 3));
-
-const toPowerArrow = (num, power) => num ** power;
-console.log(toPowerArrow(2, 3));
