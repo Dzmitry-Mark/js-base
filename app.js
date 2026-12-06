@@ -1,27 +1,10 @@
-const tasks = ['Task 1'];
-
-function Add(task) {
-    tasks.push(task);
+function getData() {
+    return ['Anton', 18, 'Moscow'];
 }
 
-function Remove(task) {
-    const index = tasks.indexOf(task);
-    if (index === -1) {
-        return;
-    }
+// const userName = getData()[0];
+// const age = getData()[1];
+// const city = getData()[2];
 
-    return tasks.splice(index, 1);
-}
-
-function Prioritize(task) {
-    const result = Remove(task);
-    if (result) {
-        tasks.unshift(result[0]);
-    }
-}
-
-Add('Task 2');
-Add('Task 3');
-console.log(tasks);
-Prioritize('Task 3');
-console.log(tasks);
+const [userName, _, city] = getData();
+console.log(userName, city);
