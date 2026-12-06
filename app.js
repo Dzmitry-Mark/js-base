@@ -1,13 +1,17 @@
 const arr = [1, 3, 4, 5, 6, 8];
 
-let i = 0;
-while (i < arr.length && arr[i] <= 5) {
+for (let i = 0; i < arr.length; i++) {
     console.log(arr[i]);
-    i++;
 }
 
-let j = 0;
-do {
-    console.log(j);
-    j++;
-} while (j < 0);
+console.log('------------------');
+
+for (const element of arr) {
+    console.log(element);
+}
+
+console.log('-------------------');
+
+for (const index in arr) {
+    console.log(index);
+}
