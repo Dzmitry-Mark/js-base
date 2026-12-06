@@ -1,10 +1,26 @@
-const url = 'https://purpleschool.ru/course/javascript';
+function crypto(password) {
+    const data = password.split('');
+    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
+    const temp = data[0];
+    data[0] = data[data.length - 1];
+    data[data.length - 1] = temp;
 
-function getUrlParts(url) {
-    const [protocol, _, host, ...path] = url.split('/');
-    console.log(`Protocol: ${protocol.split(':')[0]}`);
-    console.log(`Host: ${host}`);
-    console.log(`path: /${path.join('/')}`);
+    return firstPasswordPart.concat(data).join('');
 }
 
-getUrlParts(url);
+function check(encryptedPassword, password) {
+    const data = encryptedPassword.split('');
+    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
+    const temp = data[0];
+    data[0] = data[data.length - 1];
+    data[data.length - 1] = temp;
+
+    if (firstPasswordPart.concat(data).join('') === password) {
+        return true;
+    }
+
+    return false;
+}
+
+console.log(crypto('password'));
+console.log(check(crypto('password'), 'password'));
