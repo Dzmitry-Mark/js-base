@@ -1,34 +1,26 @@
-function getExchangeRate(fromCurrency = 'usd', toCurrency = 'eur') {
-    if (fromCurrency === toCurrency) {
-        return 1;
-    }
+function crypto(password) {
+    const data = password.split('');
+    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
+    const temp = data[0];
+    data[0] = data[data.length - 1];
+    data[data.length - 1] = temp;
 
-    if (fromCurrency === 'usd') {
-        switch (toCurrency) {
-            case 'eur':
-                return 0.92;
-            case 'rub':
-                return 82.92;
-            default:
-                return null;
-        }
-    }
-
-    if (fromCurrency === 'eur' && toCurrency === 'rub') {
-        return 89.84;
-    }
-
-    return null;
+    return firstPasswordPart.concat(data).join('');
 }
 
-function convertCurrency(amount, fromCurrency = 'usd', toCurrency = 'eur') {
-    let rate = getExchangeRate(fromCurrency, toCurrency);
-    if (rate === null) {
-        rate = getExchangeRate(toCurrency, fromCurrency);
-        return rate === null ? null : amount * (1 / rate);
+function check(encryptedPassword, password) {
+    const data = encryptedPassword.split('');
+    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
+    const temp = data[0];
+    data[0] = data[data.length - 1];
+    data[data.length - 1] = temp;
+
+    if (firstPasswordPart.concat(data).join('') === password) {
+        return true;
     }
 
-    return amount * rate;
+    return false;
 }
 
-console.log(convertCurrency(1));
+console.log(crypto('password'));
+console.log(check(crypto('password'), 'password'));
