@@ -1,17 +1,34 @@
-function computeCredit(age, hasJob = false) {
-    switch (true) {
-        case age > 24 && hasJob:
-            return 500;
-        case age > 24:
-            return 100;
-        default:
-            return 0;
+function getExchangeRate(fromCurrency = 'usd', toCurrency = 'eur') {
+    if (fromCurrency === toCurrency) {
+        return 1;
     }
+
+    if (fromCurrency === 'usd') {
+        switch (toCurrency) {
+            case 'eur':
+                return 0.92;
+            case 'rub':
+                return 82.92;
+            default:
+                return null;
+        }
+    }
+
+    if (fromCurrency === 'eur' && toCurrency === 'rub') {
+        return 89.84;
+    }
+
+    return null;
 }
 
-function canBuy(productPrice, age, money, hasJob = false) {
-    const creditMoney = computeCredit(age, hasJob);
-    return creditMoney + money >= productPrice;
+function convertCurrency(amount, fromCurrency = 'usd', toCurrency = 'eur') {
+    let rate = getExchangeRate(fromCurrency, toCurrency);
+    if (rate === null) {
+        rate = getExchangeRate(toCurrency, fromCurrency);
+        return rate === null ? null : amount * (1 / rate);
+    }
+
+    return amount * rate;
 }
 
-console.log(canBuy(2000, 25, 1900));
+console.log(convertCurrency(1));
