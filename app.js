@@ -1,13 +1,8 @@
-function powerOfTwo(num) {
-    console.log(num);
-    return num * num;
+function toPower(num, power) {
+    return num ** power;
 }
 
-console.log(powerOfTwo(2));
+console.log(toPower(2, 3));
 
-const powOfTwo = num => {
-    console.log(num);
-    return num * num;
-};
-
-console.log(powOfTwo(3));
+const toPowerArrow = (num, power) => num ** power;
+console.log(toPowerArrow(2, 3));
