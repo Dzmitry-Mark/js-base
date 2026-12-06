@@ -1,7 +1,13 @@
-const tasks = [[1, 'Task 1'], [2, 'Task 2']];
+const arr = [1, 3, 4, 5, 6, 8];
 
-for (let i = 0; i < tasks.length; i++) {
-    for (let j = 0; j < tasks[i].length; j++) {
-        console.log(tasks[i][j]);
-    }
+let i = 0;
+while (i < arr.length && arr[i] <= 5) {
+    console.log(arr[i]);
+    i++;
 }
+
+let j = 0;
+do {
+    console.log(j);
+    j++;
+} while (j < 0);
