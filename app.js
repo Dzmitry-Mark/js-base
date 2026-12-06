@@ -1,34 +1,26 @@
-function getExchangeRate(fromCurrency = 'usd', toCurrency = 'eur') {
-    if (fromCurrency === toCurrency) {
-        return 1;
-    }
+const role1 = 'admin';
+const role2 = 'user';
+const role3 = 'superuser';
 
-    if (fromCurrency === 'usd') {
-        switch (toCurrency) {
-            case 'eur':
-                return 0.92;
-            case 'rub':
-                return 82.92;
-            default:
-                return null;
-        }
-    }
+const roles = ['admin', 'user', 'superuser'];
+const userInfo = ['Ann', 25];
 
-    if (fromCurrency === 'eur' && toCurrency === 'rub') {
-        return 89.84;
-    }
+console.log(roles);
+console.log(roles[0]);
+console.log(roles.length);
+console.log(roles[roles.length - 1]);
 
-    return null;
+console.log(roles.at(0));
+console.log(roles.at(-1));
+
+const usersAge = [2040 - 2010, 10 > 0 ? 5 : 0];
+console.log(usersAge);
+
+const userNames = new Array('Pet', 'Ann', 'Kol');
+console.log(userNames);
+
+function square(el) {
+    return el * el;
 }
 
-function convertCurrency(amount, fromCurrency = 'usd', toCurrency = 'eur') {
-    let rate = getExchangeRate(fromCurrency, toCurrency);
-    if (rate === null) {
-        rate = getExchangeRate(toCurrency, fromCurrency);
-        return rate === null ? null : amount * (1 / rate);
-    }
-
-    return amount * rate;
-}
-
-console.log(convertCurrency(1));
+console.log(square([2, 3, 4]));
