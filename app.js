@@ -1,17 +1,28 @@
-const roles = ['user', 'admin', 'manager'];
+const roles = ['user', 'admin', 'manager', 'superuser'];
 
-const elIndex = roles.indexOf('admin');
-console.log(elIndex);
-const elIndex2 = roles.indexOf('superuser');
-console.log(elIndex2);
+const res = roles.slice(2);
+console.log(roles);
+console.log(res);
 
-if (roles.indexOf('admin') >= 0) {
-    console.log('Success');
-}
+const res2 = roles.slice(2, 3);
+console.log(roles);
+console.log(res2);
 
-console.log(roles.includes('admin'));
-console.log(roles.includes('superuser'));
+const res3 = roles.slice(-2);
+console.log(roles);
+console.log(res3);
 
-if (roles.includes('admin')) {
-    console.log('Success');
-}
+const res4 = roles.slice(1, -2);
+console.log(res4);
+
+const res5 = roles.splice(2, 1);
+console.log(roles);
+console.log(res5);
+
+const res6 = roles.reverse();
+console.log(res6);
+
+const newRoles = ['sysadmin', 'developer'];
+const res7 = roles.concat(newRoles);
+console.log(roles);
+console.log(res7);
