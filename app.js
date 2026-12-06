@@ -1,21 +1,17 @@
-const users = ['Ann', 'Mike', 'Kate'];
-console.log(users);
+const roles = ['user', 'admin', 'manager'];
 
-users[1] = 'Peter';
-console.log(users);
+const elIndex = roles.indexOf('admin');
+console.log(elIndex);
+const elIndex2 = roles.indexOf('superuser');
+console.log(elIndex2);
 
-const newUsersArrLength = users.push('Mike');
-console.log(users);
-console.log(newUsersArrLength);
+if (roles.indexOf('admin') >= 0) {
+    console.log('Success');
+}
 
-const newUsersArrLength2 = users.unshift('Alex');
-console.log(users);
-console.log(newUsersArrLength2);
+console.log(roles.includes('admin'));
+console.log(roles.includes('superuser'));
 
-const el = users.pop();
-console.log(users);
-console.log(el);
-
-const el2 = users.shift();
-console.log(users);
-console.log(el2);
+if (roles.includes('admin')) {
+    console.log('Success');
+}
