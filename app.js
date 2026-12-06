@@ -1,15 +1,16 @@
-function logName(name, surname) {
-    console.log(`Name: ${name}, surname: ${surname}`);
+function powerOfTwo(num) {
+    return num * num;
 }
 
-logName('Anton', 'Kolo');
+console.log(powerOfTwo(4));
 
-const functionReturnType = logName('Anton', 'Kolo');
-console.log(typeof functionReturnType); // undefined
+const powOfTwo = function (num) {
+    return num * num;
+};
 
+console.log(powOfTwo(5));
 
-function calculateDepositSum(depositInUsd, rate, months) {
-    return depositInUsd * (1 + rate / 12) ** months;
-}
-
-console.log(calculateDepositSum(200, 0.07, 12));
+const powOfThree = function (num) {
+    return num * num * num;
+}(5);
+console.log(powOfThree);
