@@ -1,17 +1,11 @@
-function filter(array, removeItem) {
-    const result = [];
-    for (const item of array) {
-        if (!removeItem(item)) {
-            result.push(item);
-        }
-    }
+const score = [5, 10, 0, 15];
 
-    return result;
+for (const [i, el] of score.entries()) {
+    console.log(`${i + 1}: ${el}`);
 }
 
-function removeItem(item) {
-    return item < 5;
-}
+console.log('------------');
 
-const items = [1, 23, 43, 6, 2, 3, 67, 0, 4];
-console.log(filter(items, removeItem));
+score.forEach((el, i) => {
+    console.log(`${i + 1}: ${el}`);
+})
