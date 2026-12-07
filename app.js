@@ -1,11 +1,16 @@
-const score = [5, 10, 0, 15];
+const transactionsInUsd = [10, -32, 123, -12, 213];
 
-for (const [i, el] of score.entries()) {
-    console.log(`${i + 1}: ${el}`);
+const transactionsInRub = [];
+for (const transaction of transactionsInUsd) {
+    transactionsInRub.push(transaction * 60);
 }
 
-console.log('------------');
+console.log(transactionsInUsd);
+console.log(transactionsInRub);
 
-score.forEach((el, i) => {
-    console.log(`${i + 1}: ${el}`);
-})
+console.log('---------------------');
+
+const transactionsInRub2 = transactionsInUsd.map(transaction => transaction * 60);
+
+console.log(transactionsInUsd);
+console.log(transactionsInRub2);
