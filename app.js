@@ -1,18 +1,10 @@
-const operations = [100, -20, 7, -30, 50];
+const arr = [1, 4, 4, 10];
 
-let balance = 0;
-for (const operation of operations) {
-    balance += operation;
-}
+const avg = arr.reduce((acc, number, i) => {
+    if (i !== arr.length - 1) {
+        return acc += number;
+    }
 
-console.log(balance);
-
-console.log('--------------------');
-
-const finalBalance = operations.reduce((acc, operation) => acc += operation, 0);
-console.log(finalBalance);
-
-console.log('--------------------');
-
-const minOperation = operations.reduce((acc, operation) => acc > operation ? operation : acc, operations[0]);
-console.log(minOperation);
+    return (acc + number) / arr.length;
+});
+console.log(avg);
