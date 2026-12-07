@@ -1,20 +1,13 @@
-function add(a, b) {
-    return a + b;
+function power(pow) {
+    return function (num) {
+        return num ** pow;
+    }
 }
 
-function subtract(a, b) {
-    return a - b;
-}
+const powOfTwo = power(2);
+console.log(powOfTwo(5));
 
-function power(a, b) {
-    return a ** b;
-}
+const powOfThree = power(3);
+console.log(powOfThree(5));
 
-function calculate(a, b, fn) {
-    console.log(fn.name);
-    return fn(a, b);
-}
-
-console.log(calculate(10, 8, add));
-console.log(calculate(4, 8, subtract));
-console.log(calculate(5, 2, power));
+console.log(power(4)(5));
