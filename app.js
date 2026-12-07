@@ -1,9 +1,17 @@
-const power = pow => num => num ** pow;
+function filter(array, removeItem) {
+    const result = [];
+    for (const item of array) {
+        if (!removeItem(item)) {
+            result.push(item);
+        }
+    }
 
-const powOfTwo = power(2);
-console.log(powOfTwo(5));
+    return result;
+}
 
-const powOfThree = power(3);
-console.log(powOfThree(5));
+function removeItem(item) {
+    return item < 5;
+}
 
-console.log(power(4)(5));
+const items = [1, 23, 43, 6, 2, 3, 67, 0, 4];
+console.log(filter(items, removeItem));
