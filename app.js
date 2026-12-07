@@ -1,26 +1,28 @@
-function crypto(password) {
-    const data = password.split('');
-    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
-    const temp = data[0];
-    data[0] = data[data.length - 1];
-    data[data.length - 1] = temp;
+const arr = [1, 40, -5, 10, 0];
 
-    return firstPasswordPart.concat(data).join('');
-}
-
-function check(encryptedPassword, password) {
-    const data = encryptedPassword.split('');
-    const firstPasswordPart = data.splice(0, data.length / 2).reverse();
-    const temp = data[0];
-    data[0] = data[data.length - 1];
-    data[data.length - 1] = temp;
-
-    if (firstPasswordPart.concat(data).join('') === password) {
-        return true;
+function sortArray(arr, order = 'asc') {
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            switch (order) {
+                case 'desc':
+                    if (arr[j] > arr[i]) {
+                        const temp = arr[i];
+                        arr[i] = arr[j];
+                        arr[j] = temp;
+                    }
+                    break;
+                default:
+                case 'asc':
+                    if (arr[i] > arr[j]) {
+                        const temp = arr[i];
+                        arr[i] = arr[j];
+                        arr[j] = temp;
+                    }
+            }
+        }
     }
-
-    return false;
 }
 
-console.log(crypto('password'));
-console.log(check(crypto('password'), 'password'));
+console.log(arr);
+sortArray(arr, 'desc');
+console.log(arr);
