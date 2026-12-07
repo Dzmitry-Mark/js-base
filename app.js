@@ -1,28 +1,20 @@
-const arr = [1, 40, -5, 10, 0];
-
-function sortArray(arr, order = 'asc') {
-    for (let i = 0; i < arr.length; i++) {
-        for (let j = i + 1; j < arr.length; j++) {
-            switch (order) {
-                case 'desc':
-                    if (arr[j] > arr[i]) {
-                        const temp = arr[i];
-                        arr[i] = arr[j];
-                        arr[j] = temp;
-                    }
-                    break;
-                default:
-                case 'asc':
-                    if (arr[i] > arr[j]) {
-                        const temp = arr[i];
-                        arr[i] = arr[j];
-                        arr[j] = temp;
-                    }
-            }
-        }
-    }
+function add(a, b) {
+    return a + b;
 }
 
-console.log(arr);
-sortArray(arr, 'desc');
-console.log(arr);
+function subtract(a, b) {
+    return a - b;
+}
+
+function power(a, b) {
+    return a ** b;
+}
+
+function calculate(a, b, fn) {
+    console.log(fn.name);
+    return fn(a, b);
+}
+
+console.log(calculate(10, 8, add));
+console.log(calculate(4, 8, subtract));
+console.log(calculate(5, 2, power));
