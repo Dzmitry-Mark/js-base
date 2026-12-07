@@ -1,28 +1,17 @@
-const arr = [1, 40, -5, 10, 0];
-
-function sortArray(arr, order = 'asc') {
-    for (let i = 0; i < arr.length; i++) {
-        for (let j = i + 1; j < arr.length; j++) {
-            switch (order) {
-                case 'desc':
-                    if (arr[j] > arr[i]) {
-                        const temp = arr[i];
-                        arr[i] = arr[j];
-                        arr[j] = temp;
-                    }
-                    break;
-                default:
-                case 'asc':
-                    if (arr[i] > arr[j]) {
-                        const temp = arr[i];
-                        arr[i] = arr[j];
-                        arr[j] = temp;
-                    }
-            }
+function filter(array, removeItem) {
+    const result = [];
+    for (const item of array) {
+        if (!removeItem(item)) {
+            result.push(item);
         }
     }
+
+    return result;
 }
 
-console.log(arr);
-sortArray(arr, 'desc');
-console.log(arr);
+function removeItem(item) {
+    return item < 5;
+}
+
+const items = [1, 23, 43, 6, 2, 3, 67, 0, 4];
+console.log(filter(items, removeItem));
