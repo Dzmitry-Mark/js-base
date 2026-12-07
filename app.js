@@ -1,50 +1,27 @@
-const initialBalance = 100;
-const operations = [1000, -700, 300, -500, 10000];
+const arr = [1, 40, -5, 10, 0];
 
-function getBalance(initialBalance, arrayOfOperations) {
-    let balance = initialBalance;
-    for (const operation of arrayOfOperations) {
-        balance += operation;
-    }
-
-    return balance;
-}
-
-function checkOperations(initialBalance, arrayOfOperations) {
-    let balance = initialBalance;
-    let isOk = true;
-
-    for (const operation of arrayOfOperations) {
-        balance += operation;
-        if (balance < 0) {
-            isOk = false;
-            break;
+function sortArray(arr, order = 'asc') {
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            switch (order) {
+                case 'asc':
+                    if (arr[i] > arr[j]) {
+                        const temp = arr[i];
+                        arr[i] = arr[j];
+                        arr[j] = temp;
+                    }
+                    break;
+                case 'desc':
+                    if (arr[j] > arr[i]) {
+                        const temp = arr[i];
+                        arr[i] = arr[j];
+                        arr[j] = temp;
+                    }
+            }
         }
     }
-
-    return isOk;
 }
 
-function averageOperations(arrayOfOperations) {
-    let positiveSum = 0;
-    let positiveCount = 0;
-    let negativeSum = 0;
-    let negativeCount = 0;
-
-    for (const operation of arrayOfOperations) {
-        if (operation > 0) {
-            positiveSum += operation;
-            positiveCount++;
-        }
-
-        if (operation < 0) {
-            negativeSum += operation;
-            negativeCount++;
-        }
-    }
-
-    return [positiveSum / positiveCount, negativeSum / negativeCount];
-}
-
-const balance = getBalance(initialBalance, operations);
-console.log(balance);
+console.log(arr);
+sortArray(arr, 'desc');
+console.log(arr);
