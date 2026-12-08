@@ -1,7 +1,9 @@
-const prices = [[2, 4], [3, 4], [10, [20, 50]]];
+const users = ['Kate', 'Ann', 'Mike', 'Jane'];
+console.log(users);
+users.sort();
+console.log(users);
 
-const res = prices.flat(2);
-console.log(res);
-
-const res2 = prices.flatMap(el => el.concat([1]));
-console.log(res2);
+const operations = [100, -300, -100, 50, 480];
+console.log(operations);
+operations.sort((a, b) => a - b);
+console.log(operations);
