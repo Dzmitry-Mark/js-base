@@ -1,15 +1,22 @@
-const arr = [1, 2, 3, 4, 5];
-console.log(arr);
+const dates = ['10-02-2022', 'тест', '11/12/2023', '00/13/2022', '41/12/2023'];
 
-console.log('---------------------');
+function validateDate(date) {
+    return (date.day > 0 && date.day <= 31) && (date.month > 0 && date.month <= 12) && (date.year > 1000);
+}
 
-console.log(new Array(5));
+function parseFormatDate(date) {
+    if (date.includes('-')) {
+        const [day, month, year] = date.split('-');
+        return {day, month, year};
+    } else if (date.includes('/')) {
+        const [month, day, year] = date.split('/');
+        return {day, month, year};
+    }
+    return {};
+}
 
-const arr2 = new Array(5);
-console.log(arr2);
-arr2.fill(1, 0, 3);
-arr2.fill(2, 3, 5);
-console.log(arr2);
+function parseDate(dates) {
+    return dates.filter(date => validateDate(parseFormatDate(date)));
+}
 
-const arr3 = Array.from({length: 5}, (curl, i) => i + 10);
-console.log(arr3);
+console.log(parseDate(dates));
