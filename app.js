@@ -16,7 +16,13 @@ function parseFormatDate(date) {
 }
 
 function parseDate(dates) {
-    return dates.filter(date => validateDate(parseFormatDate(date)));
+    return dates.reduce((acc, date) => {
+        const parsedDate = parseFormatDate(date);
+        if (validateDate(parsedDate)) {
+            acc.push(`${parsedDate.day}-${parsedDate.month}-${parsedDate.year}`);
+        }
+        return acc;
+    }, []);
 }
 
 console.log(parseDate(dates));
