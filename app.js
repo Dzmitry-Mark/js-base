@@ -23,7 +23,6 @@ function parseDate(dates) {
         }
         return acc;
     }, []);
-    //return dates.filter(date => validateDate(parseFormatDate(date)));
 }
 
 console.log(parseDate(dates));
