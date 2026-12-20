@@ -1,28 +1,20 @@
-const dates = ['10-02-2022', 'тест', '11/12/2023', '00/13/2022', '41/12/2023'];
+const card = '2342-8345-0345-8353';
 
-function validateDate(date) {
-    return (date.day > 0 && date.day <= 31) && (date.month > 0 && date.month <= 12) && (date.year > 1000);
-}
+function calculateLuhn(card) {
+    const cardNumbers = card.replaceAll('-', '').split('');
 
-function parseFormatDate(date) {
-    if (date.includes('-')) {
-        const [day, month, year] = date.split('-');
-        return {day, month, year};
-    } else if (date.includes('/')) {
-        const [month, day, year] = date.split('/');
-        return {day, month, year};
-    }
-    return {};
-}
-
-function parseDate(dates) {
-    return dates.reduce((acc, date) => {
-        const parsedDate = parseFormatDate(date);
-        if (validateDate(parsedDate)) {
-            acc.push(`${parsedDate.day}-${parsedDate.month}-${parsedDate.year}`);
+    const result = cardNumbers.reduce((acc, number, index) => {
+        if ((index + 1) % 2 === 0) {
+            acc += Number(number);
+            return acc;
         }
+
+        acc += Number(number) * 2 > 9 ? Number(number) * 2 - 9 : Number(number) * 2;
         return acc;
-    }, []);
+    }, 0);
+
+    return result % 10 === 0;
 }
 
-console.log(parseDate(dates));
+console.log(calculateLuhn('4561-2612-1234-5467'));
+console.log(calculateLuhn(card));
