@@ -1,21 +1,15 @@
-let user = {
-    name: 'Вася',
-    age: 40,
-    city: 'Moscow',
+const cities = {
+    msk: {
+        temp: {
+            celsius: 25,
+        },
+    },
+    spb: {},
 };
 
-const { age, ...userWithoutAge } = user;
-console.log(age);
-console.log(userWithoutAge);
+const city = 'spb';
+if (cities[city] && cities[city].temp) {
+    console.log(cities[city].temp.celsius);
+}
 
-const additionalData = {
-    skills: ['Разработка', 'Дизайн'],
-    creditCard: '1234-1234-1234-1234',
-};
-
-user = {
-    ...user,
-    ...additionalData,
-};
-
-console.log(user);
+console.log(cities[city]?.temp?.celsius);
