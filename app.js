@@ -1,4 +1,2 @@
-const film = 'Звездные войны';
-console.log(film.padStart(20, '*'));
-console.log(film.padEnd(20, '*'));
-console.log(film.repeat(5));
+const card = '2342834503458353';
+console.log(card.slice(-4).padStart(card.length, '*'));
