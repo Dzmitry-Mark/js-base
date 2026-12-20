@@ -1,18 +1,21 @@
-const cities = {
-    msk: {
-        lt: 200,
-        temp: 25,
-    },
-    spb: {
-        lt: 100,
-        temp: 20,
-    },
+let user = {
+    name: 'Вася',
+    age: 40,
+    city: 'Moscow',
 };
 
-let sumTemp = 0;
-let citiesCount = Object.keys(cities).length;
-for (const key in cities) {
-    sumTemp += cities[key].temp;
-}
+const { age, ...userWithoutAge } = user;
+console.log(age);
+console.log(userWithoutAge);
 
-console.log(sumTemp / citiesCount);
+const additionalData = {
+    skills: ['Разработка', 'Дизайн'],
+    creditCard: '1234-1234-1234-1234',
+};
+
+user = {
+    ...user,
+    ...additionalData,
+};
+
+console.log(user);
