@@ -1,7 +1,7 @@
 const card = '2342-8345-0345-8353';
 
 function calculateLuhn(card) {
-    cardNumbers = card.replaceAll('-', '').split('');
+    const cardNumbers = card.replaceAll('-', '').split('');
 
     const result = cardNumbers.reduce((acc, number, index) => {
         if ((index + 1) % 2 === 0) {
