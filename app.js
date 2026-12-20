@@ -1,47 +1,15 @@
-const warehouse = {
-    goods: [],
-    findGoodById: function (id) {
-        return this.goods.find((good) => good.id === id);
-    },
-    addGood: function (good) {
-        if (this.findGoodById(good.id)) {
-            return;
-        }
-
-        this.goods.push(good);
-    },
-    getWeightKg: function () {
-        return this.goods.reduce((acc, el) => {
-            acc += el?.weight?.kg ? el.weight.kg : 0;
-            return acc;
-        }, 0);
-    },
+const query = {
+    search: 'Вася',
+    take: 10,
 };
 
-const car = {
-    id: 1,
-    weight: {
-        kg: 1000,
-    },
-    brand: 'Ford',
-};
+function objectToQueryString(params) {
+    const parts = [];
+    for (const key in params) {
+        parts.push(`${key}=${params[key]}`);
+    }
 
-const chair = {
-    id: 2,
-    weight: {
-        kg: 2,
-    },
-};
+    return parts.join('&');
+}
 
-const paper = {
-    id: 3,
-    color: 'red',
-};
-
-warehouse.addGood(car);
-warehouse.addGood(chair);
-warehouse.addGood(paper);
-
-console.log(warehouse);
-console.log(warehouse.findGoodById(1));
-console.log(warehouse.getWeightKg());
+console.log(objectToQueryString(query));
