@@ -1,28 +1,36 @@
-'use strict';
+console.log(this);
 
-const successMessage = 'Success';
-const user = {
-    name: 'Vasya',
-    roles: [],
+function addNumber(num1, num2) {
+    console.log(this);
+    return num1 + num2;
+}
+
+const addNumber2 = (num1, num2) => {
+    console.log(this);
+    return num1 + num2;
 };
 
-function addRole(user, role) {
-    if (role === 'admin') {
-        console.log('Error');
-        // console.log(a); Error
-        return user;
-    }
+addNumber(2, 4);
+addNumber2(4, 6);
 
-    user.roles.push(role);
-    let successMessage = 'Ura';
-    console.log(successMessage);
+const user = {
+    name: 'John',
+    surname: 'Connor',
+    getFullName: function () {
+        console.log(this);
+        return `${this.name} ${this.surname}`;
+    },
+};
 
-    function logRoles() {
-        // const a = 3;
-        console.log(user.roles);
-    }
-    logRoles();
-    return user;
-}
-console.log(addRole(user, 'dev'));
-console.log(successMessage);
+user.getFullName();
+
+const user2 = {
+    name: 'Vasya',
+    surname: 'Connor',
+};
+
+user2.getFullName = user.getFullName;
+user2.getFullName();
+
+const getFullName = user2.getFullName;
+getFullName();
