@@ -1,36 +1,26 @@
-console.log(this);
-
-function addNumber(num1, num2) {
-    console.log(this);
-    return num1 + num2;
-}
-
-const addNumber2 = (num1, num2) => {
-    console.log(this);
-    return num1 + num2;
-};
-
-addNumber(2, 4);
-addNumber2(4, 6);
+'use strict';
 
 const user = {
     name: 'John',
     surname: 'Connor',
+    age: 20,
     getFullName: function () {
         console.log(this);
-        return `${this.name} ${this.surname}`;
+        console.log(`${this.name} ${this.surname}`);
+
+        //function canDrink() {
+        const canDrink = () => {
+            console.log(this);
+            const message = this.age >= 18 ? 'Can drink' : 'Can not drink';
+            console.log(message);
+        };
+
+        canDrink();
+    },
+    getFullNameArrow: () => {
+        console.log(`${this.name} ${this.surname}`);
     },
 };
 
 user.getFullName();
-
-const user2 = {
-    name: 'Vasya',
-    surname: 'Connor',
-};
-
-user2.getFullName = user.getFullName;
-user2.getFullName();
-
-const getFullName = user2.getFullName;
-getFullName();
+user.getFullNameArrow();
