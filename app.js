@@ -1,15 +1,28 @@
-const query = {
-    search: 'Вася',
-    take: 10,
+'use strict';
+
+const successMessage = 'Success';
+const user = {
+    name: 'Vasya',
+    roles: [],
 };
 
-function objectToQueryString(params) {
-    const parts = [];
-    for (const key in params) {
-        parts.push(`${key}=${params[key]}`);
+function addRole(user, role) {
+    if (role === 'admin') {
+        console.log('Error');
+        // console.log(a); Error
+        return user;
     }
 
-    return parts.join('&');
-}
+    user.roles.push(role);
+    let successMessage = 'Ura';
+    console.log(successMessage);
 
-console.log(objectToQueryString(query));
+    function logRoles() {
+        // const a = 3;
+        console.log(user.roles);
+    }
+    logRoles();
+    return user;
+}
+console.log(addRole(user, 'dev'));
+console.log(successMessage);
