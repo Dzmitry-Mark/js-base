@@ -24,7 +24,7 @@ const ToDoList = {
         return updatedTask;
     },
     sortByPriority: function () {
-        return this.tasks.sort((a, b) => b.id - a.id);
+        return this.tasks.sort((a, b) => a.priority - b.priority);
     },
 };
 
