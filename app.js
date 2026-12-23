@@ -1,17 +1,26 @@
 'use strict';
 
-function sumNum(num1, num2) {
-    console.log(this);
-    console.log(arguments);
-    console.log(arguments[0]);
-    return num1 + num2;
-}
-
-const sumNumArr = (num1, num2) => {
-    console.log(this);
-    // console.log(arguments); Error
-    return num1 + num2;
+const company = {
+    name: 'ООО Агро',
+    employees: [
+        {
+            name: 'Света',
+            getName: function () {
+                return this.name;
+            },
+        },
+    ],
+    ceo: {
+        name: 'Вася',
+        getName: function () {
+            return this.name;
+        },
+    },
+    getName: function () {
+        return this.name;
+    },
 };
 
-console.log(sumNum(1, 2));
-console.log(sumNumArr(1, 2));
+console.log(company.getName());
+console.log(company.ceo.getName());
+console.log(company.employees.map((employee) => employee.getName()));
