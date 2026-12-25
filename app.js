@@ -1,20 +1,26 @@
 'use strict';
 
-function changeBalance() {
-    let balance = 0;
-    // let key = 'adsaad';
-    return function (sum) {
-        balance += sum;
-        console.log(`Balance: ${balance}`);
+const userInfo = {
+    balance: 0,
+    operations: 0,
+    increase(sum) {
+        this.balance += sum;
+        this.operations++;
+    },
+};
+
+function createUser() {
+    const newUser = { ...userInfo };
+    return function () {
+        return newUser;
     };
 }
 
-const change = changeBalance();
-change(100);
-change(-50);
-change(200);
-console.log(change.dir);
+const user1 = createUser();
+const user2 = createUser();
 
-const change2 = changeBalance();
-change2(100);
-console.log(change2.dir);
+user1().increase(100);
+user2().increase(200);
+
+console.log(user1());
+console.log(user2());
