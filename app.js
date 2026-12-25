@@ -1,15 +1,14 @@
 'use strict';
 
-const user = {
-    login: 'John',
-    role: 'admin',
-    password: '123456',
-};
-
-function removePassword(reset) {
-    this.password = reset ? undefined : '1';
+function init() {
+    console.log('Start');
 }
 
-const userRemovePassword = removePassword.bind(user, true);
-userRemovePassword();
-console.log(user);
+init();
+
+(function () {
+    console.log('Start IIFO');
+    // const a = 1;
+})();
+
+// console.log(a);
