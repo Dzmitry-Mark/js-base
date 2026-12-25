@@ -1,7 +1,19 @@
 'use strict';
 
-const panelText = document.querySelector('.panel').innerText;
-console.log(panelText);
+// document.querySelector('.button').addEventListener('click', () => {
+//     const inputText = document.querySelector('.input').value;
+//     if (!inputText) {
+//         return;
+//     }
+//     document.querySelector('.panel').innerText = inputText;
+//     document.querySelector('.input').value = '';
+// });
 
-document.querySelector('.panel').innerText = 'New Text';
-document.querySelector('.input').value = 'Input something';
+function changeClick() {
+    const inputText = document.querySelector('.input').value;
+    if (!inputText) {
+        return;
+    }
+    document.querySelector('.panel').innerText = inputText;
+    document.querySelector('.input').value = '';
+}
