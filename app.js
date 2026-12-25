@@ -19,35 +19,56 @@ const ToDoList = {
             return;
         }
 
-        updatedTask.title = task.title ?? updatedTask.title;
-        updatedTask.priority = task.priority ?? updatedTask.priority;
+        updatedTask.name = task.name ?? updatedTask.name;
+        updatedTask.description = task.description ?? updatedTask.description;
+        updatedTask.order = task.order ?? updatedTask.order;
         return updatedTask;
     },
-    sortByPriority: function () {
-        return this.tasks.sort((a, b) => a.priority - b.priority);
+    sortByOrder: function () {
+        return this.tasks.sort((a, b) => b.order - a.order);
     },
 };
 
 const newTask = {
-    id: 1,
-    title: 'New Task',
-    priority: 1,
+    tasks: [
+        {
+            id: 1,
+            name: 'Task 1',
+            description: 'New task',
+            order: 2,
+        },
+    ],
 };
 
-const newTask2 = {
-    id: 2,
-    title: 'New Task 2',
-    priority: 2,
-};
-
-ToDoList.add(newTask);
-ToDoList.add(newTask2);
-
-console.log(
-    ToDoList.update({
+ToDoList.add.apply(newTask, [
+    {
         id: 2,
-        priority: 10,
-    })
-);
-console.log(ToDoList.sortByPriority());
-console.log(ToDoList.removeById(1));
+        name: 'Task 2',
+        description: 'New task',
+        order: 5,
+    },
+]);
+console.log(newTask.tasks);
+
+ToDoList.add.call(newTask, {
+    id: 3,
+    name: 'Task 3',
+    description: 'New task',
+    order: 1,
+});
+console.log(newTask.tasks);
+
+ToDoList.sortByOrder.call(newTask);
+console.log(newTask.tasks);
+
+ToDoList.removeById.call(newTask, 2);
+console.log(newTask.tasks);
+
+const updateNewTask = ToDoList.update.bind(newTask);
+updateNewTask({
+    id: 3,
+    name: 'Task 3',
+    description: 'New test task',
+    order: 20,
+});
+console.log(newTask.tasks);
