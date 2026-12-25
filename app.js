@@ -3,32 +3,20 @@
 const audi = {
     make: 'Audi',
     model: 'A3',
-    year: 2005,
     damages: [],
+};
+
+const carManipulation = {
     addDamage(part, rate) {
-        console.log(`Car(${this.make} ${this.model}) added damage: ${part} ${rate}`);
-        this.damages.push({
-            part,
-            rate,
-        });
+        this.damages.push({ part, rate });
+        console.log(`Добавить повреждение на ${this.make} ${this.model}`);
     },
 };
 
-const bmw = {
-    make: 'BMW',
-    model: 'X5',
-    year: 2022,
-    damages: [],
-};
+const addDamageAudi = carManipulation.addDamage.bind(audi);
+addDamageAudi('Крыло', 3);
 
-bmw.addDamage = audi.addDamage;
-// bmw.addDamage('Bumper', 2);
-
-const addDamageFunc = audi.addDamage;
-// addDamageFunc('Bumper', 2);
-
-addDamageFunc.call(audi, 'Bumper', 2);
-addDamageFunc.call(bmw, ...['Bumper', 2]);
-
-addDamageFunc.apply(audi, ['Bumper', 2]);
-addDamageFunc.apply(bmw, ['Bumper', 2]);
+const addDamageAudiRoof = carManipulation.addDamage.bind(audi, 'Крыша');
+addDamageAudiRoof(3);
+addDamageAudiRoof(5);
+console.log(audi);
