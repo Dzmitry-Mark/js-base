@@ -1,14 +1,20 @@
 'use strict';
 
-function init() {
-    console.log('Start');
+function changeBalance() {
+    let balance = 0;
+    // let key = 'adsaad';
+    return function (sum) {
+        balance += sum;
+        console.log(`Balance: ${balance}`);
+    };
 }
 
-init();
+const change = changeBalance();
+change(100);
+change(-50);
+change(200);
+console.log(change.dir);
 
-(function () {
-    console.log('Start IIFO');
-    // const a = 1;
-})();
-
-// console.log(a);
+const change2 = changeBalance();
+change2(100);
+console.log(change2.dir);
