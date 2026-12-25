@@ -25,7 +25,7 @@ const ToDoList = {
         return updatedTask;
     },
     sortByOrder: function () {
-        return this.tasks.sort((a, b) => b.id - a.id);
+        return this.tasks.sort((a, b) => b.order - a.order);
     },
 };
 
@@ -35,7 +35,7 @@ const newTask = {
             id: 1,
             name: 'Task 1',
             description: 'New task',
-            order: 10,
+            order: 2,
         },
     ],
 };
