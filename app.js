@@ -7,15 +7,7 @@ function submitForm() {
     }
     document.querySelector('.panel').innerText = inputText;
     document.querySelector('.input').value = '';
-    // document.querySelector('.notification').style.display = 'block';
-    // document.querySelector('.notification').classList.add('notification_active');
-    // document.querySelector('.notification').classList.remove('notification_hidden');
-    console.log(document.querySelector('.notification').getAttribute('class'));
-    document.querySelector('.notification').setAttribute('class', 'notification');
-
-    document.querySelector('.notification').setAttribute('key', '1');
-    document.querySelector('.notification').setAttribute('user-id', '1');
-    console.log(Number(document.querySelector('.notification').getAttribute('user-id')));
+    document.querySelector('.notification').classList.remove('notification-hidden');
 }
 
 function inputChange(e) {
@@ -24,10 +16,11 @@ function inputChange(e) {
     }
 }
 
-const panelText = 'Панель';
-const panelClass = 'button';
-const newElement = document.createElement('div');
-newElement.setAttribute('user-id', '1');
-newElement.classList.add('panel');
-newElement.innerHTML = `<button class="${panelClass}">${panelText}</button>`;
-document.querySelector('.test').appendChild(newElement);
+localStorage.setItem('token', 'hsefishfi');
+localStorage.setItem('token1', 'true');
+
+console.log(localStorage.getItem('token'));
+console.log(localStorage.getItem('token1'));
+
+localStorage.removeItem('token1');
+localStorage.clear();
