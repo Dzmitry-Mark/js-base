@@ -8,6 +8,11 @@ function submitForm() {
     document.querySelector('.panel').innerText = inputText;
     document.querySelector('.input').value = '';
     document.querySelector('.notification').classList.remove('notification-hidden');
+
+    const textString = JSON.stringify({
+        text: inputText,
+    });
+    localStorage.setItem('text', textString);
 }
 
 function inputChange(e) {
@@ -15,8 +20,3 @@ function inputChange(e) {
         submitForm();
     }
 }
-
-const obj = JSON.parse('{ "number": 32, "isAdmin": false }');
-console.log(obj);
-const str = JSON.stringify(obj);
-console.log(str);
