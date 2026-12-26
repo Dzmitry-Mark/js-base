@@ -23,3 +23,7 @@ function inputChange(e) {
         submitForm();
     }
 }
+
+document.querySelectorAll('.one').forEach((el) => console.log(el.innerText));
+console.log(document.getElementById('two').innerText);
+console.log(document.querySelector('[user-id="4"]').innerText);
