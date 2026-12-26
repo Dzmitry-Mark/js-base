@@ -16,11 +16,7 @@ function inputChange(e) {
     }
 }
 
-localStorage.setItem('token', 'hsefishfi');
-localStorage.setItem('token1', 'true');
-
-console.log(localStorage.getItem('token'));
-console.log(localStorage.getItem('token1'));
-
-localStorage.removeItem('token1');
-localStorage.clear();
+const obj = JSON.parse('{ "number": 32, "isAdmin": false }');
+console.log(obj);
+const str = JSON.stringify(obj);
+console.log(str);
