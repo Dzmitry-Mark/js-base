@@ -24,6 +24,10 @@ function inputChange(e) {
     }
 }
 
-document.querySelectorAll('.one').forEach((el) => console.log(el.innerText));
-console.log(document.getElementById('two').innerText);
-console.log(document.querySelector('[user-id="4"]').innerText);
+const panelText = 'Панель';
+const panelClass = 'button';
+const newElement = document.createElement('div');
+newElement.setAttribute('user-id', '1');
+newElement.classList.add('panel');
+newElement.innerHTML = `<button class="${panelClass}">${panelText}</button>`;
+document.querySelector('.test').appendChild(newElement);
